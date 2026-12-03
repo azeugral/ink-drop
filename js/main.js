@@ -16,7 +16,7 @@
     { n: 'p067s1', k: 'ali', f: [.4, .42], z: 2.4, alt: 'Orelha com folhas e gotas cravejadas em zircônia', b: ['Joias em ouro e titânio', 'Composição na orelha'] }
   ];
   var CICLO = 5000, ZOOM = 1300, EASE = 'cubic-bezier(.2,.75,.1,1)';
-  var jan = d.getElementById('qJanela'), fA = d.getElementById('fichaA'), fB = d.getElementById('fichaB');
+  var hVer = d.getElementById('hVer'), jan = d.getElementById('qJanela'), fA = d.getElementById('fichaA'), fB = d.getElementById('fichaB');
   OBRAS_H.forEach(function (o) { var im = new Image(); im.src = 'img/h/' + o.n + '.webp'; o.im = im; });
   function ficha(el, v, link) {
     el.classList.add('troca');
@@ -34,6 +34,7 @@
       var velhas = [].slice.call(jan.querySelectorAll('img')).slice(0, -1);
       setTimeout(function () { velhas.forEach(function (v) { v.remove(); }); }, 450);
       var r = EQ[o.k]; ficha(fA, [r.n, r.e], r.s + '.html'); ficha(fB, o.b);
+      hVer.classList.add('troca'); setTimeout(function () { hVer.href = r.s + '.html'; hVer.textContent = 'Ver página ' + (r.f ? 'da ' : 'do ') + r.n; hVer.classList.remove('troca'); }, 300);
     }
     im.style.transformOrigin = (o.f[0] * 100) + '% ' + (o.f[1] * 100) + '%';
     im.animate([{ transform: 'scale(' + o.z + ')', opacity: 0 }, { opacity: 1, offset: .16 }, { transform: 'scale(1)', opacity: 1 }],

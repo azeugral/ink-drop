@@ -406,3 +406,40 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
   .hero .bts .bt{min-height:44px}
 }
 .fx .fr{display:block}
+/* v3: fichas simétricas no celular (duas colunas centradas, mesma altura, fio no eixo) */
+.h-ver{display:none}
+@media (max-width:900px){
+  .hero .palco{column-gap:0}
+  .lado .ficha{align-self:stretch;text-align:center!important;padding:14px 12px 0;display:flex;flex-direction:column;align-items:center}
+  .lado-e .ficha{border-right:1px solid var(--linha2)}
+  .ficha .f-t{min-height:2.1em;display:flex;align-items:center;justify-content:center;text-wrap:balance;line-height:1.05}
+  .ficha .f-s{margin-top:4px!important}
+  .ficha .f-l{display:none}
+  .lado-e .nome{margin-right:7px}.lado-d .nome{margin-left:7px}
+  .h-ver{display:inline-block;margin:16px auto 0;font:700 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--creme);
+    border-bottom:1px solid var(--linha2);padding-bottom:5px;transition:opacity .3s var(--ease)}
+  .h-ver.troca{opacity:0}
+  .hero-base{margin-top:18px}
+}
+.nome-m{display:none}
+@media (max-width:900px){
+  .lado .nome{display:none}
+  .nome-m{display:block;grid-column:1/-1;grid-row:1;justify-self:center;text-align:center}
+}
+@media (max-height:500px) and (orientation:landscape){.nome-m{display:none}.lado .nome{display:block}}
+/* celular deitado: volta ao eixo de três colunas (nome · gota · nome) */
+@media (max-height:500px) and (orientation:landscape){
+  .nome-m{display:none!important}
+  .lado{display:flex}
+  .lado .nome{display:block}
+  .lado-e .nome,.lado-d .nome{margin:0}
+  .hero .palco{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:22px}
+  .lado-e{grid-column:1;grid-row:1}.lado-d{grid-column:3;grid-row:1}
+  .quadro{grid-column:2;grid-row:1}
+  .hero .q-janela{width:var(--qw,min(26vw,calc((100svh - 130px)*.8)))}
+  .lado .ficha{align-self:auto;display:block;padding:10px 0 0;border-right:0}
+  .lado-e .ficha{text-align:right!important}.lado-d .ficha{text-align:left!important}
+  .ficha .f-t{min-height:0;display:block}
+  .ficha .f-l{display:block}
+  .h-ver{display:none}
+}
