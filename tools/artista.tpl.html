@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{NC}} · {{OFI}} · Ink Drop Paulínia</title>
+<meta name="description" content="{{DESC}}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111922">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{NC}} · Ink Drop">
+<meta property="og:description" content="{{OFI}}. Portfólio e orçamento {{COM}} {{N}}.">
+<meta property="og:image" content="https://azeugral.github.io/ink-drop/img/a/{{SLUG}}/r.webp">
+<meta property="og:url" content="https://azeugral.github.io/ink-drop/{{SLUG}}.html">
+<link rel="icon" href="img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
+<link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/a/{{SLUG}}/r.webp" as="image">
+<link rel="stylesheet" href="css/site.css?v=2">
+</head>
+<body class="pag" data-k="{{K}}">
+<header class="topo" id="topo">
+  <nav class="menu menu-e" aria-label="Estúdio">
+    <a href="index.html#artistas">Equipe</a><a href="index.html#trabalhos">Trabalhos</a><a href="index.html#estudio">Estúdio</a>
+  </nav>
+  <a class="marca" href="index.html" aria-label="Ink Drop, início"><img src="img/logo.svg" alt="" width="46" height="72"></a>
+  <nav class="menu menu-d" aria-label="{{N}}">
+    <a href="#servico">Serviço</a><a href="#portfolio">Portfólio</a><a class="mc" href="#agendar">Agendar</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
+  <a class="bt bt-cor cta" href="#agendar">Agendar</a>
+</header>
+<div class="gaveta" id="gaveta" hidden>
+  <a href="#servico">Serviço</a><a href="#portfolio">Portfólio</a><a href="index.html#artistas">Equipe</a><a href="index.html#estudio">Estúdio</a><a href="index.html">Início</a>
+  <a class="bt bt-cor" href="#agendar">Agendar {{COM}} {{N}}</a>
+</div>
+
+<main>
+<section class="ah" id="inicio">
+  <div class="ah-in">
+    <figure class="ah-q"><div class="fr"><img src="img/a/{{SLUG}}/r.webp" alt="{{NC}}, {{OFI}}" width="900" height="1125" fetchpriority="high"></div></figure>
+    <div class="ah-tx">
+      <p class="chapeu">{{CASA}}</p>
+      <h1>{{NC}}</h1>
+      <p class="ofi">{{OFI}}</p>
+      <div class="txt">{{TXT}}</div>
+      {{PREMIO}}
+      <dl class="factos">{{FACTOS}}</dl>
+      <div class="bts"><a class="bt bt-cor" href="#agendar">Agendar {{COM}} {{N}}</a><a class="bt bt-linha" href="#portfolio">Ver portfólio</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec servico" id="servico">
+  <div class="cab rev">
+    <p class="chapeu">Serviço</p>
+    <h2>{{SERV_T}}</h2>
+    <p class="lead">{{SERV_L}}</p>
+  </div>
+  <div class="svs">{{SERV}}</div>
+  {{EXTRAS}}
+</section>
+
+<section class="sec trabalhos" id="portfolio">
+  <div class="cab rev">
+    <p class="chapeu">Portfólio</p>
+    <h2>Portfólio {{DO}} {{N}}</h2>
+    <p class="lead">{{PORT_L}}</p>
+  </div>
+  <div class="grade" id="grade"></div>
+  <div class="centro"><button class="bt bt-linha" id="mais">Ver mais trabalhos</button></div>
+</section>
+
+<section class="sec marcar" id="agendar">
+  <div class="cab rev">
+    <p class="chapeu">Orçamento</p>
+    <h2>Agendar {{COM}} {{N}}</h2>
+    <p class="lead">{{ENVIO_L}}</p>
+  </div>
+  <ol class="passos">{{PASSOS}}</ol>
+  <form class="form rev" id="form" novalidate>
+    <div class="quem"><img src="img/a/{{SLUG}}/r.webp" alt="" width="900" height="1125"><div><b>{{NC}}</b><span>{{OFI}}</span></div></div>
+    <label class="campo"><span>Nome</span><input name="nome" autocomplete="given-name" required></label>
+    <fieldset class="campo"><legend>{{TEMA}}</legend><div class="chips">{{CHIPS}}</div></fieldset>
+    <div class="{{DUAS}}">
+      <label class="campo"><span>{{LOCAL}}</span><input name="local" placeholder="{{LOCAL_PH}}"></label>
+      {{TAM}}
+    </div>
+    <label class="campo"><span>Conte a sua ideia</span><textarea name="ideia" id="ideia" rows="4" placeholder="{{IDEIA_PH}}"></textarea></label>
+    <label class="campo"><span>Disponibilidade</span><select name="quando"><option>Qualquer dia</option><option>Dias de semana</option><option>Fim de semana</option></select></label>
+    <p class="erro" id="erro" hidden>Escreva o seu nome para continuar.</p>
+    <p class="aviso" id="aviso" hidden></p>
+    <button class="bt bt-cor bt-largo" type="submit" id="enviar">{{ENVIO}}</button>
+  </form>
+</section>
+
+<section class="sec equipe" id="equipe">
+  <div class="cab rev">
+    <p class="chapeu">A equipe</p>
+    <h2>Conheça a casa</h2>
+  </div>
+  <div class="time time4">{{OUTROS}}</div>
+  <div class="centro"><a class="bt bt-linha" href="index.html">Voltar ao início</a></div>
+</section>
+</main>
+
+<footer class="rodape">
+  <a href="index.html" aria-label="Ink Drop, início"><img class="r-logo" src="img/logo.svg" alt="Ink Drop" width="64" height="100"></a>
+  <p>Rua dos Estados, 324 · Vila Presidente Médici · Paulínia · SP</p>
+  <p><a href="https://www.instagram.com/{{IG}}/" target="_blank" rel="noopener">@{{IG}}</a> · <a href="https://www.instagram.com/ink.droptattoo/" target="_blank" rel="noopener">@ink.droptattoo</a></p>
+  <p class="ass">Site por <a href="https://lrgz.com.br" target="_blank" rel="noopener">L R G Z</a></p>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" id="lbX" aria-label="Fechar">✕</button>
+  <button class="lb-n lb-p" id="lbP" aria-label="Anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span class="lb-t" id="lbT"></span><button class="bt bt-cor" id="lbQuero">Quero uma assim</button></figcaption></figure>
+  <button class="lb-n lb-s" id="lbS" aria-label="Próxima">›</button>
+</div>
+
+<script src="js/equipe.js?v=2"></script>
+<script src="js/artista.js?v=2"></script>
+</body>
+</html>

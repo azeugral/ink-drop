@@ -5,21 +5,26 @@
   /* ---------- hero: uma peça de cada artista abre em close dentro da gota ---------- */
   var hero = d.getElementById('inicio');
   var OBRAS_H = [
-    { n: 'p180s1', f: [.45, .3], z: 3.0, alt: 'Feiticeira com crânio em blackwork, premiada na Tattoo Week', a: ['Botelho', 'Blackwork'], b: ['Feiticeira com crânio', '1º lugar na Tattoo Week Rio'] },
-    { n: 'p165s1', f: [.5, .55], z: 2.8, alt: 'Tigre old school colorido no joelho', a: ['Tchek', 'Old school'], b: ['Tigre', 'Old school clássico'] },
-    { n: 'p188s1', f: [.52, .38], z: 3.0, alt: 'Oni em blackwork com detalhes vermelhos no antebraço', a: ['Sorriso', 'Blackwork autoral'], b: ['Oni', 'Treze horas de sessão'] },
-    { n: 'p007s1', f: [.42, .32], z: 3.0, alt: 'Luffy de One Piece em preto e cinza no antebraço', a: ['Bruno', 'Anime e whipshading'], b: ['Luffy', 'One Piece'] },
-    { n: 'p094s1', f: [.5, .48], z: 3.0, alt: 'Gueixa com máscara de raposa em neo tradicional colorido', a: ['Rikito', 'Neo tradicional'], b: ['Gueixa e kitsune', 'Feita no Tattoo Rock Araras'] },
-    { n: 'p021s1', f: [.48, .26], z: 3.0, alt: 'Marinheira tradicional com timão no braço', a: ['Du Bento', 'Tradicional'], b: ['Marinheira', 'Tradicional em preto'] },
-    { n: 'p008s1', f: [.6, .32], z: 2.6, alt: 'Beija-flor e lírio em fineline no braço', a: ['Nicolle', 'Fineline e delicadas'], b: ['Beija-flor e lírio', 'Traço fino'] },
-    { n: 'p067s1', f: [.4, .42], z: 2.4, alt: 'Orelha com folhas e gotas cravejadas em zircônia', a: ['Aline', 'Piercing'], b: ['Folhas e gotas', 'Joias cravejadas'] }
+    { n: 'p180s1', k: 'bot', f: [.45, .3], z: 3.0, alt: 'Feiticeira com crânio em blackwork, premiada na Tattoo Week', b: ['1º lugar Tattoo Week Rio', 'Feiticeira com crânio'] },
+    { n: 'p165s1', k: 'tch', f: [.5, .55], z: 2.8, alt: 'Tigre old school colorido no joelho', b: ['Os clássicos nunca saem de moda', 'Tigre old school'] },
+    { n: 'p188s1', k: 'sor', f: [.52, .38], z: 3.0, alt: 'Oni em blackwork com detalhes vermelhos no antebraço', b: ['Sua história, minha arte', 'Oni em blackwork'] },
+    { n: 'p007s1', k: 'bru', f: [.42, .32], z: 3.0, alt: 'Luffy de One Piece em preto e cinza no antebraço', b: ['Premiado em Whipshading', 'Luffy, One Piece'] },
+    { n: 'p094s1', k: 'rik', f: [.5, .48], z: 3.0, alt: 'Gueixa com máscara de raposa em neo tradicional colorido', b: ['Premiado 43 vezes', 'Gueixa e kitsune'] },
+    { n: 'mat002', k: 'mat', f: [.5, .45], z: 2.6, alt: 'Lettering chicano desenhado à mão no braço', b: ['1º lugar em Lettering', 'Americana Tattoo Festival 2025'] },
+    { n: 'p021s1', k: 'dub', f: [.48, .26], z: 3.0, alt: 'Marinheira tradicional com timão no braço', b: ['Especialista em old school', 'Marinheira tradicional'] },
+    { n: 'p008s1', k: 'nic', f: [.6, .32], z: 2.6, alt: 'Beija-flor e lírio em fineline no braço', b: ['Onde a arte encontra a pele', 'Beija-flor e lírio'] },
+    { n: 'p067s1', k: 'ali', f: [.4, .42], z: 2.4, alt: 'Orelha com folhas e gotas cravejadas em zircônia', b: ['Joias em ouro e titânio', 'Composição na orelha'] }
   ];
   var CICLO = 5000, ZOOM = 1300, EASE = 'cubic-bezier(.2,.75,.1,1)';
   var jan = d.getElementById('qJanela'), fA = d.getElementById('fichaA'), fB = d.getElementById('fichaB');
   OBRAS_H.forEach(function (o) { var im = new Image(); im.src = 'img/h/' + o.n + '.webp'; o.im = im; });
-  function ficha(el, v) {
+  function ficha(el, v, link) {
     el.classList.add('troca');
-    setTimeout(function () { el.querySelector('.f-t').textContent = v[0]; el.querySelector('.f-s').textContent = v[1]; el.classList.remove('troca'); }, 300);
+    setTimeout(function () {
+      el.querySelector('.f-t').textContent = v[0]; el.querySelector('.f-s').textContent = v[1];
+      var l = el.querySelector('.f-l a'); if (l && link) { l.href = link; l.setAttribute('aria-label', 'Ver página de ' + v[0]); }
+      el.classList.remove('troca');
+    }, 300);
   }
   function abrir(i, primeira) {
     var o = OBRAS_H[i], im = jan.querySelector('img:last-child');
@@ -28,7 +33,7 @@
       jan.appendChild(im);
       var velhas = [].slice.call(jan.querySelectorAll('img')).slice(0, -1);
       setTimeout(function () { velhas.forEach(function (v) { v.remove(); }); }, 450);
-      ficha(fA, o.a); ficha(fB, o.b);
+      var r = EQ[o.k]; ficha(fA, [r.n, r.e], r.s + '.html'); ficha(fB, o.b);
     }
     im.style.transformOrigin = (o.f[0] * 100) + '% ' + (o.f[1] * 100) + '%';
     im.animate([{ transform: 'scale(' + o.z + ')', opacity: 0 }, { opacity: 1, offset: .16 }, { transform: 'scale(1)', opacity: 1 }],
@@ -41,6 +46,9 @@
     abrir(0, true);
     setInterval(function () { if (!vis || d.hidden) return; atual = (atual + 1) % OBRAS_H.length; abrir(atual); }, CICLO);
   }
+  var faixa = d.getElementById('faixa'), fxH = '';
+  FAIXA.forEach(function (x) { var r = EQ[x[0]]; fxH += '<a class="fx" href="' + r.s + '.html"><span class="fr"><img src="img/f/' + x[0] + x[1] + '.webp" alt="' + (x[0] === 'ali' ? 'Piercing' : 'Tatuagem') + ' de ' + r.nc + '" width="400" height="500" draggable="false"></span><b>' + r.n + '</b></a>'; });
+  faixa.innerHTML = fxH + fxH.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
   requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('pronto'); }, 30); });
 
   /* ---------- topo e gaveta ---------- */
@@ -91,16 +99,14 @@
   /* ---------- equipe ---------- */
   var time = d.getElementById('time');
   TAT.concat('ali').forEach(function (a) {
-    var r = ART[a], el = d.createElement('article'); el.className = 'art rev';
-    var ver = a === 'ali' ? '#piercing' : '#trabalhos';
-    el.innerHTML = '<a class="fr" href="' + ver + '" data-ver="' + a + '" aria-label="Ver trabalhos de ' + r.n + '"><img src="img/e/' + a + '.webp" alt="Trabalho de ' + r.nc + ', ' + r.e.toLowerCase() + '" width="720" height="900"></a>' +
-      '<h3>' + r.n + '</h3><p class="a-nc">' + (r.nc !== r.n ? r.nc + ' · ' : '') + '@' + r.ig + '</p><p class="a-e">' + r.e + '</p>' +
-      '<div class="bts"><a class="bt bt-linha" href="' + ver + '" data-ver="' + a + '">Trabalhos</a><a class="bt bt-cor" href="#form" data-orcar="' + a + '">Orçar</a></div>';
+    var r = ART[a], q = EQ[a], el = d.createElement('article'); el.className = 'art rev';
+    el.innerHTML = '<a class="fr" href="' + q.s + '.html" aria-label="Página de ' + r.n + '"><img src="img/a/' + q.s + '/r.webp" alt="' + r.nc + ', ' + r.e.toLowerCase() + ', na Ink Drop" width="900" height="1125"></a>' +
+      '<h3><a href="' + q.s + '.html">' + r.n + '</a></h3><p class="a-nc">' + (r.nc !== r.n ? r.nc + ' · ' : '') + '@' + r.ig + '</p><p class="a-e">' + r.e + '</p>' +
+      '<div class="bts"><a class="bt bt-linha" href="' + q.s + '.html">Ver página</a><a class="bt bt-cor" href="#form" data-orcar="' + a + '">Orçar</a></div>';
     time.appendChild(el);
   });
   time.addEventListener('click', function (e) {
-    var v = e.target.closest('[data-ver]'), o = e.target.closest('[data-orcar]');
-    if (v && v.dataset.ver !== 'ali') { filtrar(v.dataset.ver); }
+    var o = e.target.closest('[data-orcar]');
     if (o) { e.preventDefault(); irForm(o.dataset.orcar); }
   });
 
